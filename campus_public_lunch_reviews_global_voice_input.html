@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>校园大众点评网 · 登录注册版</title>
+  <meta name="theme-color" content="#dff7df" />
+  <style>
+    :root {
+      --bg: #dff7df;
+      --bg-deep: #c8efc8;
+      --card: #ffffff;
+      --text: #172554;
+      --muted: #64748b;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --green-soft: #ecfdf5;
+      --green-mid: #dcfce7;
+      --border: #bbf7d0;
+      --danger-soft: #fee2e2;
+      --danger: #dc2626;
+      --gold-soft: #fef3c7;
+      --gold: #d97706;
+      --blue-soft: #dbeafe;
+      --blue: #2563eb;
+      --shadow: 0 16px 38px rgba(21, 128, 61, 0.15);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 34%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--text);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .phone-app {
+      width: min(100%, 430px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 22px 0;
+    }
+
+    .auth-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(187, 247, 208, 0.96);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #166534;
+      background: var(--green-mid);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 950;
+      margin-bottom: 10px;
+    }
+
+    .auth-title {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -0.05em;
+      line-height: 1.08;
+    }
+
+    .auth-subtitle {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f0fdf4;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      height: 40px;
+      border-radius: 999px;
+      background: transparent;
+      color: #166534;
+      font-weight: 950;
+    }
+
+    .auth-tab.active {
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.26);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #bbf7d0;
+      border-radius: 18px;
+      padding: 13px 14px;
+      background: #f7fff9;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.14);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      font-weight: 950;
+      font-size: 16px;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.28);
+    }
+
+    .secondary-btn {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid var(--border);
+      font-weight: 900;
+    }
+
+    .avatar-upload-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar-preview,
+    .user-avatar,
+    .small-avatar {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    .avatar-preview {
+      width: 68px;
+      height: 68px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 14px 0 10px;
+      background: linear-gradient(180deg, rgba(223, 247, 223, 0.98), rgba(223, 247, 223, 0.84));
+      backdrop-filter: blur(14px);
+    }
+
+    .header-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(187, 247, 208, 0.96);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .user-avatar {
+      width: 52px;
+      height: 52px;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 950;
+      word-break: break-word;
+    }
+
+    .profile-phone {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .logout-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid var(--border);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .write-btn {
+      flex: 0 0 auto;
+      min-width: 88px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.34);
+      font-weight: 950;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      background: var(--green-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 4px;
+      color: #166534;
+      font-weight: 950;
+      font-size: 17px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(187, 247, 208, 0.9);
+      border-radius: 999px;
+      padding: 5px;
+    }
+
+    .tab-btn {
+      height: 38px;
+      border-radius: 999px;
+      background: transparent;
+      color: #166534;
+      font-weight: 950;
+    }
+
+    .tab-btn.active {
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .panel {
+      display: none;
+      flex: 1;
+      padding: 12px 0 20px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 12px;
+    }
+
+    .section-title-row h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .pill {
+      color: #166534;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .scroll-area {
+      display: grid;
+      gap: 14px;
+      max-height: calc(100vh - 320px);
+      overflow-y: auto;
+      padding: 2px 2px 94px;
+      scrollbar-width: none;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    .review-card,
+    .ranking-card,
+    .empty {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(187, 247, 208, 0.95);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(21, 128, 61, 0.12);
+      overflow: hidden;
+      animation: pop 0.22s ease both;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .review-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #f0fdf4;
+    }
+
+    .review-body {
+      padding: 14px;
+    }
+
+    .review-author-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .small-avatar {
+      width: 44px;
+      height: 44px;
+    }
+
+    .author-name {
+      font-weight: 950;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .author-meta {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .report-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .reported-btn {
+      color: #64748b;
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      cursor: default;
+    }
+
+    .own-badge {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dish-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 950;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .avg-score {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 950;
+      font-size: 13px;
+    }
+
+    .review-text {
+      margin: 0;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 15px;
+    }
+
+    .report-note {
+      margin-top: 10px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      border-radius: 16px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .small-scores {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      color: #166534;
+      font-size: 12px;
+    }
+
+    .mini-score {
+      background: #f0fdf4;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .mini-score strong {
+      display: block;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .date {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .ranking-card {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .rank-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid var(--border);
+      font-weight: 950;
+      font-size: 18px;
+    }
+
+    .ranking-card.top .rank-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: #fde68a;
+    }
+
+    .ranking-card.last .rank-badge {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .ranking-main {
+      min-width: 0;
+    }
+
+    .ranking-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ranking-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 950;
+      word-break: break-word;
+    }
+
+    .ranking-score {
+      flex: 0 0 auto;
+      color: #15803d;
+      background: #dcfce7;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 950;
+      font-size: 13px;
+    }
+
+    .ranking-card.last .ranking-score {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .ranking-meta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .ranking-bars {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 34px;
+      gap: 8px;
+      align-items: center;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #86efac, #22c55e);
+    }
+
+    .ranking-tag {
+      display: inline-flex;
+      margin-top: 10px;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .ranking-card.top .ranking-tag {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: #fde68a;
+    }
+
+    .ranking-card.last .ranking-tag {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    .empty {
+      text-align: center;
+      color: #166534;
+      border-style: dashed;
+      padding: 52px 18px;
+      background: rgba(255, 255, 255, 0.58);
+      line-height: 1.7;
+    }
+
+    .floating-btn {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(calc(100% - 42px), 390px);
+      height: 56px;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      box-shadow: 0 16px 32px rgba(22, 163, 74, 0.34);
+      font-weight: 950;
+      font-size: 16px;
+      z-index: 12;
+    }
+
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(187, 247, 208, 0.95);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(21, 128, 61, 0.12);
+      padding: 16px;
+      animation: pop 0.22s ease both;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .menu-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+    }
+
+    .menu-time {
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f7fff9;
+      border: 1px solid #bbf7d0;
+      border-radius: 18px;
+      padding: 11px 12px;
+      color: #166534;
+      font-weight: 900;
+    }
+
+    .menu-item span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 30;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .sheet {
+      width: min(100%, 430px);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -20px 60px rgba(15, 23, 42, 0.24);
+      padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
+      animation: sheetUp 0.22s ease both;
+    }
+
+    @keyframes sheetUp {
+      from {
+        transform: translateY(28px);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .grabber {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: #d1d5db;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title-row h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .preview {
+      display: none;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .preview.show {
+      display: block;
+    }
+
+    .slider-card {
+      background: #f7fff9;
+      border: 1px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 13px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 950;
+    }
+
+    .score-value {
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .form-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: #dcfce7;
+      border-radius: 20px;
+      color: #166534;
+      font-weight: 950;
+    }
+
+
+    .global-voice-btn {
+      position: fixed;
+      right: calc(50% - min(215px, 50vw) + 18px);
+      bottom: max(88px, calc(72px + env(safe-area-inset-bottom)));
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 16px 32px rgba(22, 163, 74, 0.34);
+      font-size: 22px;
+      font-weight: 950;
+      z-index: 13;
+    }
+
+    .global-voice-btn.listening {
+      animation: globalVoicePulse 1s ease-in-out infinite;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    @keyframes globalVoicePulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .global-voice-hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(148px, calc(132px + env(safe-area-inset-bottom)));
+      transform: translateX(-50%);
+      width: min(calc(100% - 42px), 390px);
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(22, 101, 52, 0.94);
+      color: white;
+      box-shadow: 0 12px 24px rgba(22, 101, 52, 0.24);
+      font-size: 13px;
+      font-weight: 850;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 51;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .global-voice-hint.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    @media (max-width: 430px) {
+      .global-voice-btn {
+        right: 24px;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%) translateY(18px);
+      width: min(calc(100% - 42px), 390px);
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(22, 101, 52, 0.94);
+      color: white;
+      box-shadow: 0 12px 24px rgba(22, 101, 52, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 360px) {
+      .field-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .scroll-area {
+        max-height: calc(100vh - 410px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-app">
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <span class="brand-kicker">🌿 校园大众点评网</span>
+        <h1 class="auth-title">先登录，才能点评和举报</h1>
+        <p class="auth-subtitle">账号包含电话号码、名字和头像。登录后发布的评价会自动显示你的头像。</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="showLoginBtn" type="button">登录</button>
+          <button class="auth-tab" id="showRegisterBtn" type="button">注册</button>
+        </div>
+
+        <form id="loginForm">
+          <div>
+            <label for="loginPhone">电话号码</label>
+            <input id="loginPhone" type="tel" inputmode="tel" placeholder="请输入手机号" required />
+          </div>
+          <div>
+            <label for="loginPassword">密码</label>
+            <input id="loginPassword" type="password" placeholder="请输入密码" required />
+          </div>
+          <button class="primary-btn" type="submit">登录进入点评网</button>
+          <button class="secondary-btn" id="demoLoginBtn" type="button">一键演示登录</button>
+          <p class="hint">演示账号：13800000001 / 123456。也可以直接点击“一键演示登录”。</p>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div>
+            <label for="registerName">名字</label>
+            <input id="registerName" type="text" placeholder="例如：六年级小王" maxlength="18" required />
+          </div>
+          <div>
+            <label for="registerPhone">电话号码</label>
+            <input id="registerPhone" type="tel" inputmode="tel" placeholder="请输入手机号" required />
+          </div>
+          <div>
+            <label for="registerPassword">设置密码</label>
+            <input id="registerPassword" type="password" placeholder="请输入密码" required />
+          </div>
+          <div>
+            <label for="registerAvatar">头像</label>
+            <div class="avatar-upload-row">
+              <img class="avatar-preview" id="registerAvatarPreview" alt="头像预览" />
+              <div>
+                <input id="registerAvatar" type="file" accept="image/*" />
+                <p class="hint">可以上传头像；不上传时系统会自动生成一个头像。</p>
+              </div>
+            </div>
+          </div>
+          <button class="primary-btn" type="submit">注册并登录</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="app-screen hidden" id="appScreen">
+      <header class="app-header">
+        <div class="header-card">
+          <div class="profile-row">
+            <img class="user-avatar" id="profileAvatar" alt="当前用户头像" />
+            <div>
+              <p class="profile-name" id="profileName">未登录</p>
+              <div class="profile-phone" id="profilePhone">电话号码</div>
+            </div>
+            <button class="logout-btn" id="logoutBtn" type="button">退出</button>
+          </div>
+
+          <div class="top-row">
+            <div>
+              <span class="brand-kicker">🌿 全校一起评</span>
+              <h1>校园大众点评网</h1>
+              <p class="subtitle">好吃的自动排前面，不好吃的排后面；不良言论可以举报。</p>
+            </div>
+            <button class="write-btn" id="openModalTopBtn">写点评</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <span class="stat-label">点评</span>
+              <span class="stat-value" id="reviewTotal">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">餐品</span>
+              <span class="stat-value" id="dishTotal">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">举报</span>
+              <span class="stat-value" id="reportTotal">0</span>
+            </div>
+          </div>
+
+          <nav class="tab-bar" aria-label="页面切换">
+            <button class="tab-btn active" id="feedTabBtn" type="button">全校点评</button>
+            <button class="tab-btn" id="rankTabBtn" type="button">排行榜</button>
+            <button class="tab-btn" id="menuTabBtn" type="button">菜单</button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="panel active" id="feedPanel" aria-label="全校点评">
+        <div class="section-title-row">
+          <h2>大家正在点评</h2>
+          <span class="pill" id="reviewCount">0 条</span>
+        </div>
+        <div class="scroll-area" id="feed"></div>
+      </section>
+
+      <section class="panel" id="rankPanel" aria-label="排行榜">
+        <div class="section-title-row">
+          <h2>午餐排行榜</h2>
+          <span class="pill">高分在前 · 低分在后</span>
+        </div>
+        <div class="scroll-area" id="rankingList"></div>
+      </section>
+
+      <section class="panel" id="menuPanel" aria-label="菜单">
+        <div class="section-title-row">
+          <h2>今日菜单</h2>
+          <span class="pill">早餐 · 中餐 · 晚餐</span>
+        </div>
+
+        <div class="scroll-area">
+          <article class="menu-card">
+            <div class="menu-head">
+              <h3 class="menu-title">🌅 早餐</h3>
+              <span class="menu-time">07:00 - 08:00</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item"><span>鸡蛋包子</span><span>主食</span></li>
+              <li class="menu-item"><span>小米粥</span><span>热饮</span></li>
+              <li class="menu-item"><span>牛奶</span><span>饮品</span></li>
+              <li class="menu-item"><span>苹果片</span><span>水果</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-head">
+              <h3 class="menu-title">☀️ 中餐</h3>
+              <span class="menu-time">11:30 - 12:30</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item"><span>红烧鸡腿</span><span>热菜</span></li>
+              <li class="menu-item"><span>番茄炒蛋</span><span>热菜</span></li>
+              <li class="menu-item"><span>青菜豆腐汤</span><span>汤品</span></li>
+              <li class="menu-item"><span>米饭</span><span>主食</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-head">
+              <h3 class="menu-title">🌙 晚餐</h3>
+              <span class="menu-time">17:30 - 18:30</span>
+            </div>
+            <ul class="menu-list">
+              <li class="menu-item"><span>咖喱土豆</span><span>热菜</span></li>
+              <li class="menu-item"><span>清炒时蔬</span><span>蔬菜</span></li>
+              <li class="menu-item"><span>紫菜蛋花汤</span><span>汤品</span></li>
+              <li class="menu-item"><span>馒头</span><span>主食</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <button class="floating-btn hidden" id="openModalFloatBtn">＋ 发到全校点评网</button>
+
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewSheetTitle">
+    <section class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-title-row">
+        <h2 id="reviewSheetTitle">写午餐点评</h2>
+        <button class="close-btn" id="closeReviewModalBtn" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <form id="reviewForm">
+        <div>
+          <label for="dishInput">餐品名称</label>
+          <input id="dishInput" type="text" placeholder="例如：红烧鸡腿" maxlength="24" required />
+          <p class="hint">发布后会用你当前登录的名字和头像。</p>
+        </div>
+
+        <div>
+          <label for="photoInput">图片上传</label>
+          <input id="photoInput" type="file" accept="image/*" />
+          <img class="preview" id="imagePreview" alt="上传图片预览" />
+          <p class="hint">不上传也可以发布，系统会用默认午餐图片。</p>
+        </div>
+
+        <div>
+          <label for="textInput">点评文字</label>
+          <textarea id="textInput" placeholder="例如：鸡腿味道很好，但是今天温度有一点低。" maxlength="500" required></textarea>
+          <p class="hint"><span id="charCount">0</span>/500 字</p>
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-label">
+            <span>口味</span>
+            <span class="score-value" id="tasteValue">5 分</span>
+          </div>
+          <input id="tasteInput" type="range" min="0" max="10" step="1" value="5" />
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-label">
+            <span>温度</span>
+            <span class="score-value" id="temperatureValue">5 分</span>
+          </div>
+          <input id="temperatureInput" type="range" min="0" max="10" step="1" value="5" />
+        </div>
+
+        <div class="slider-card">
+          <div class="slider-label">
+            <span>外观</span>
+            <span class="score-value" id="appearanceValue">5 分</span>
+          </div>
+          <input id="appearanceInput" type="range" min="0" max="10" step="1" value="5" />
+        </div>
+
+        <div class="form-summary">
+          <span>这条点评平均分</span>
+          <span id="averagePreview">5.0 分</span>
+        </div>
+
+        <button class="primary-btn" type="submit">发布到全校点评网</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportSheetTitle">
+    <section class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-title-row">
+        <h2 id="reportSheetTitle">举报不良言论</h2>
+        <button class="close-btn" id="closeReportModalBtn" type="button" aria-label="关闭">×</button>
+      </div>
+
+      <form id="reportForm">
+        <div>
+          <label for="reportReason">举报原因</label>
+          <select id="reportReason" required>
+            <option value="不良言论">不良言论</option>
+            <option value="辱骂或攻击他人">辱骂或攻击他人</option>
+            <option value="泄露隐私">泄露隐私</option>
+            <option value="虚假评价">虚假评价</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div>
+          <label for="reportDetail">补充说明</label>
+          <textarea id="reportDetail" placeholder="可以简单说明为什么要举报，方便管理员处理。" maxlength="300"></textarea>
+          <p class="hint"><span id="reportCharCount">0</span>/300 字</p>
+        </div>
+        <button class="primary-btn" type="submit">提交举报</button>
+      </form>
+    </section>
+  </div>
+
+  <button class="global-voice-btn hidden" id="globalVoiceBtn" type="button" aria-label="全局语音输入">🎤</button>
+  <div class="global-voice-hint" id="globalVoiceHint">先点一个输入框，再点麦克风开始语音输入。</div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const USERS_KEY = "campus-review-users-v1";
+    const SESSION_KEY = "campus-review-current-user-v1";
+    const REVIEWS_KEY = "campus-review-reviews-v3";
+    const REPORTS_KEY = "campus-review-reports-v1";
+
+    const authScreen = document.getElementById("authScreen");
+    const appScreen = document.getElementById("appScreen");
+    const floatingBtn = document.getElementById("openModalFloatBtn");
+
+    const showLoginBtn = document.getElementById("showLoginBtn");
+    const showRegisterBtn = document.getElementById("showRegisterBtn");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const loginPhone = document.getElementById("loginPhone");
+    const loginPassword = document.getElementById("loginPassword");
+    const demoLoginBtn = document.getElementById("demoLoginBtn");
+    const registerName = document.getElementById("registerName");
+    const registerPhone = document.getElementById("registerPhone");
+    const registerPassword = document.getElementById("registerPassword");
+    const registerAvatar = document.getElementById("registerAvatar");
+    const registerAvatarPreview = document.getElementById("registerAvatarPreview");
+
+    const profileAvatar = document.getElementById("profileAvatar");
+    const profileName = document.getElementById("profileName");
+    const profilePhone = document.getElementById("profilePhone");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const openModalTopBtn = document.getElementById("openModalTopBtn");
+    const closeReviewModalBtn = document.getElementById("closeReviewModalBtn");
+    const reviewModal = document.getElementById("reviewModal");
+    const reviewForm = document.getElementById("reviewForm");
+    const dishInput = document.getElementById("dishInput");
+    const photoInput = document.getElementById("photoInput");
+    const imagePreview = document.getElementById("imagePreview");
+    const textInput = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+
+    const reportModal = document.getElementById("reportModal");
+    const closeReportModalBtn = document.getElementById("closeReportModalBtn");
+    const reportForm = document.getElementById("reportForm");
+    const reportReason = document.getElementById("reportReason");
+    const reportDetail = document.getElementById("reportDetail");
+    const reportCharCount = document.getElementById("reportCharCount");
+
+    const feed = document.getElementById("feed");
+    const rankingList = document.getElementById("rankingList");
+    const reviewCount = document.getElementById("reviewCount");
+    const reviewTotal = document.getElementById("reviewTotal");
+    const dishTotal = document.getElementById("dishTotal");
+    const reportTotal = document.getElementById("reportTotal");
+    const feedPanel = document.getElementById("feedPanel");
+    const rankPanel = document.getElementById("rankPanel");
+    const menuPanel = document.getElementById("menuPanel");
+    const feedTabBtn = document.getElementById("feedTabBtn");
+    const rankTabBtn = document.getElementById("rankTabBtn");
+    const menuTabBtn = document.getElementById("menuTabBtn");
+    const globalVoiceBtn = document.getElementById("globalVoiceBtn");
+    const globalVoiceHint = document.getElementById("globalVoiceHint");
+    const toast = document.getElementById("toast");
+
+    const sliders = {
+      taste: {
+        input: document.getElementById("tasteInput"),
+        value: document.getElementById("tasteValue")
+      },
+      temperature: {
+        input: document.getElementById("temperatureInput"),
+        value: document.getElementById("temperatureValue")
+      },
+      appearance: {
+        input: document.getElementById("appearanceInput"),
+        value: document.getElementById("appearanceValue")
+      }
+    };
+
+    const averagePreview = document.getElementById("averagePreview");
+
+    let users = loadUsers();
+    let reviews = loadReviews();
+    let reports = loadReports();
+    let currentUserId = localStorage.getItem(SESSION_KEY) || "";
+    let selectedAvatarData = "";
+    let selectedImageData = "";
+    let activeReportReviewId = "";
+    let globalRecognition = null;
+    let isGlobalListening = false;
+    let activeVoiceTarget = null;
+
+    function escapeHTML(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function avatarSVG(name, bg = "#dcfce7") {
+      const first = (name || "同学").trim().slice(0, 1) || "同";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+          <rect width="180" height="180" rx="90" fill="${bg}"/>
+          <circle cx="138" cy="35" r="38" fill="#ffffff" opacity="0.45"/>
+          <text x="90" y="108" font-family="Arial, sans-serif" font-size="72" font-weight="900" text-anchor="middle" fill="#166534">${escapeHTML(first)}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function svgPhoto(dishName, emoji) {
+      const safeDish = escapeHTML(dishName).slice(0, 18);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ecfdf5"/>
+              <stop offset="100%" stop-color="#bbf7d0"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="520" rx="42" fill="url(#g)"/>
+          <circle cx="690" cy="100" r="120" fill="#ffffff" opacity="0.45"/>
+          <circle cx="170" cy="420" r="150" fill="#ffffff" opacity="0.5"/>
+          <text x="450" y="215" font-size="118" text-anchor="middle">${emoji}</text>
+          <text x="450" y="322" font-family="Arial, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#166534">${safeDish}</text>
+          <text x="450" y="375" font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="#15803d">校园午餐点评</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function seedUsers() {
+      return [
+        {
+          id: "u-demo-1",
+          name: "六年级小李",
+          phone: "13800000001",
+          password: "123456",
+          avatar: avatarSVG("李", "#dcfce7")
+        },
+        {
+          id: "u-demo-2",
+          name: "初一小陈",
+          phone: "13800000002",
+          password: "123456",
+          avatar: avatarSVG("陈", "#dbeafe")
+        },
+        {
+          id: "u-demo-3",
+          name: "三年级小周",
+          phone: "13800000003",
+          password: "123456",
+          avatar: avatarSVG("周", "#fef3c7")
+        },
+        {
+          id: "u-demo-4",
+          name: "五年级小林",
+          phone: "13800000004",
+          password: "123456",
+          avatar: avatarSVG("林", "#fce7f3")
+        }
+      ];
+    }
+
+    function makeReview(userId, dish, text, taste, temperature, appearance, emoji, timestamp) {
+      return {
+        id: String(timestamp) + Math.random().toString(16).slice(2),
+        userId,
+        dish,
+        photo: svgPhoto(dish, emoji),
+        text,
+        taste,
+        temperature,
+        appearance,
+        average: getAverage(taste, temperature, appearance),
+        createdAt: new Date(timestamp).toISOString()
+      };
+    }
+
+    function seedReviews() {
+      const now = Date.now();
+      return [
+        makeReview("u-demo-1", "红烧鸡腿", "鸡腿很入味，肉也比较嫩，今天算是最满意的一道。", 9, 8, 9, "🍗", now - 1000 * 60 * 6),
+        makeReview("u-demo-2", "番茄炒蛋", "颜色好看，酸酸甜甜的，配米饭很好吃。", 8, 8, 9, "🍅", now - 1000 * 60 * 22),
+        makeReview("u-demo-3", "青菜豆腐汤", "汤有点淡，而且不够热，希望下次温度再高一点。", 5, 4, 6, "🥬", now - 1000 * 60 * 38),
+        makeReview("u-demo-4", "红烧鸡腿", "好吃！就是排队太久，拿到时稍微凉了。", 9, 7, 8, "🍗", now - 1000 * 60 * 55),
+        makeReview("u-demo-2", "咖喱土豆", "咖喱味很香，土豆软软的，外观看起来也不错。", 9, 9, 8, "🥔", now - 1000 * 60 * 73),
+        makeReview("u-demo-3", "青菜豆腐汤", "今天汤真的一般，味道太淡，喝起来没有什么感觉。", 4, 5, 5, "🥬", now - 1000 * 60 * 95)
+      ];
+    }
+
+    function loadUsers() {
+      const demo = seedUsers();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(USERS_KEY));
+
+        if (Array.isArray(saved) && saved.length) {
+          const phones = new Set(saved.map(user => normalizePhone(user.phone)));
+
+          demo.forEach(user => {
+            if (!phones.has(normalizePhone(user.phone))) {
+              saved.push(user);
+            }
+          });
+
+          localStorage.setItem(USERS_KEY, JSON.stringify(saved));
+          return saved;
+        }
+      } catch {}
+
+      localStorage.setItem(USERS_KEY, JSON.stringify(demo));
+      return demo;
+    }
+
+    function loadReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch {}
+      const demo = seedReviews();
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(demo));
+      return demo;
+    }
+
+    function loadReports() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(REPORTS_KEY));
+        if (Array.isArray(saved)) return saved;
+      } catch {}
+      return [];
+    }
+
+    function saveUsers() {
+      return safeSave(USERS_KEY, users, "账号保存失败，请换一张更小的头像或不上传头像");
+    }
+
+    function saveReviews() {
+      return safeSave(REVIEWS_KEY, reviews, "点评保存失败，请换一张更小的菜品图片");
+    }
+
+    function saveReports() {
+      return safeSave(REPORTS_KEY, reports, "举报保存失败，请稍后再试");
+    }
+
+    function getCurrentUser() {
+      return users.find(user => user.id === currentUserId) || null;
+    }
+
+    function maskPhone(phone) {
+      const digits = String(phone || "");
+      if (digits.length < 7) return digits;
+      return digits.slice(0, 3) + "****" + digits.slice(-4);
+    }
+
+    function normalizePhone(phone) {
+      const digits = String(phone || "").replace(/[^\d]/g, "");
+
+      if (digits.length === 13 && digits.startsWith("86")) {
+        return digits.slice(2);
+      }
+
+      return digits;
+    }
+
+    function getAverage(taste, temperature, appearance) {
+      return ((Number(taste) + Number(temperature) + Number(appearance)) / 3).toFixed(1);
+    }
+
+    function updateSliderLabels() {
+      const taste = sliders.taste.input.value;
+      const temperature = sliders.temperature.input.value;
+      const appearance = sliders.appearance.input.value;
+
+      sliders.taste.value.textContent = `${taste} 分`;
+      sliders.temperature.value.textContent = `${temperature} 分`;
+      sliders.appearance.value.textContent = `${appearance} 分`;
+      averagePreview.textContent = `${getAverage(taste, temperature, appearance)} 分`;
+    }
+
+    function formatDate(isoString) {
+      const date = new Date(isoString);
+      return new Intl.DateTimeFormat("zh-CN", {
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(date);
+    }
+
+    function getUserById(id) {
+      return users.find(user => user.id === id) || {
+        id: "unknown",
+        name: "已注销用户",
+        phone: "",
+        avatar: avatarSVG("匿", "#f1f5f9")
+      };
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function readImageFile(file, maxSide, quality, callback) {
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        const rawDataUrl = event.target.result;
+        const image = new Image();
+
+        image.onload = () => {
+          const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+
+          const context = canvas.getContext("2d");
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+          try {
+            callback(canvas.toDataURL("image/jpeg", quality));
+          } catch {
+            callback(rawDataUrl);
+          }
+        };
+
+        image.onerror = () => callback(rawDataUrl);
+        image.src = rawDataUrl;
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function safeSave(key, value, message) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        showToast(message || "保存失败，可能是图片太大，请换一张小图");
+        return false;
+      }
+    }
+
+    function showAuthMode(mode) {
+      const loginMode = mode === "login";
+      loginForm.classList.toggle("hidden", !loginMode);
+      registerForm.classList.toggle("hidden", loginMode);
+      showLoginBtn.classList.toggle("active", loginMode);
+      showRegisterBtn.classList.toggle("active", !loginMode);
+    }
+
+    function renderAuthState() {
+      const user = getCurrentUser();
+
+      if (!user) {
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        floatingBtn.classList.add("hidden");
+        globalVoiceBtn.classList.add("hidden");
+        stopGlobalVoiceInput();
+        return;
+      }
+
+      authScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      floatingBtn.classList.remove("hidden");
+      globalVoiceBtn.classList.remove("hidden");
+
+      profileAvatar.src = user.avatar;
+      profileName.textContent = user.name;
+      profilePhone.textContent = `电话 ${maskPhone(user.phone)}`;
+      renderReviews();
+    }
+
+    function openReviewModal() {
+      if (!getCurrentUser()) {
+        showAuthMode("login");
+        renderAuthState();
+        showToast("请先登录后再写点评");
+        return;
+      }
+
+      reviewModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => dishInput.focus(), 80);
+    }
+
+    function closeReviewModal() {
+      stopGlobalVoiceInput();
+      reviewModal.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function openReportModal(reviewId) {
+      if (!getCurrentUser()) {
+        showToast("请先登录后再举报");
+        return;
+      }
+
+      activeReportReviewId = reviewId;
+      reportReason.value = "不良言论";
+      reportDetail.value = "";
+      reportCharCount.textContent = "0";
+      reportModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReportModal() {
+      stopGlobalVoiceInput();
+      reportModal.classList.remove("show");
+      activeReportReviewId = "";
+      document.body.style.overflow = "";
+    }
+
+    function resetReviewForm() {
+      reviewForm.reset();
+      selectedImageData = "";
+      imagePreview.src = "";
+      imagePreview.classList.remove("show");
+      charCount.textContent = "0";
+      sliders.taste.input.value = 5;
+      sliders.temperature.input.value = 5;
+      sliders.appearance.input.value = 5;
+      updateSliderLabels();
+    }
+
+    function getDishStats() {
+      const map = new Map();
+
+      reviews.forEach(review => {
+        const key = review.dish.trim().toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            dish: review.dish.trim(),
+            count: 0,
+            totalAverage: 0,
+            tasteTotal: 0,
+            temperatureTotal: 0,
+            appearanceTotal: 0,
+            latestAt: review.createdAt
+          });
+        }
+
+        const item = map.get(key);
+        item.count += 1;
+        item.totalAverage += Number(review.average);
+        item.tasteTotal += Number(review.taste);
+        item.temperatureTotal += Number(review.temperature);
+        item.appearanceTotal += Number(review.appearance);
+
+        if (new Date(review.createdAt) > new Date(item.latestAt)) {
+          item.latestAt = review.createdAt;
+        }
+      });
+
+      return Array.from(map.values())
+        .map(item => ({
+          ...item,
+          average: item.totalAverage / item.count,
+          tasteAverage: item.tasteTotal / item.count,
+          temperatureAverage: item.temperatureTotal / item.count,
+          appearanceAverage: item.appearanceTotal / item.count
+        }))
+        .sort((a, b) => {
+          if (b.average !== a.average) return b.average - a.average;
+          if (b.count !== a.count) return b.count - a.count;
+          return new Date(b.latestAt) - new Date(a.latestAt);
+        });
+    }
+
+    function getReportsForReview(reviewId) {
+      return reports.filter(report => report.reviewId === reviewId);
+    }
+
+    function hasCurrentUserReported(reviewId) {
+      return reports.some(report => report.reviewId === reviewId && report.reporterId === currentUserId);
+    }
+
+    function getRankTag(item, index, total) {
+      if (index === 0) return "🏆 今日人气第一";
+      if (index === total - 1 && total > 1) return "⬇ 暂时垫底";
+      if (item.average >= 8.5) return "很好吃";
+      if (item.average >= 7) return "还不错";
+      if (item.average >= 6) return "一般";
+      return "需要改进";
+    }
+
+    function renderReviews() {
+      const dishStats = getDishStats();
+
+      reviewCount.textContent = `${reviews.length} 条`;
+      reviewTotal.textContent = reviews.length;
+      dishTotal.textContent = dishStats.length;
+      reportTotal.textContent = reports.length;
+
+      if (reviews.length === 0) {
+        feed.innerHTML = `
+          <div class="empty">
+            还没有全校点评。<br />
+            点击“写点评”发布第一条午餐体验吧。
+          </div>
+        `;
+      } else {
+        feed.innerHTML = reviews.map(review => {
+          const author = getUserById(review.userId);
+          const isOwn = review.userId === currentUserId;
+          const reviewReports = getReportsForReview(review.id);
+          const reportedByMe = hasCurrentUserReported(review.id);
+
+          return `
+            <article class="review-card">
+              <img class="review-img" src="${review.photo}" alt="${escapeHTML(review.dish)}照片" />
+              <div class="review-body">
+                <div class="review-author-row">
+                  <img class="small-avatar" src="${author.avatar}" alt="${escapeHTML(author.name)}的头像" />
+                  <div>
+                    <div class="author-name">${escapeHTML(author.name)}</div>
+                    <div class="author-meta">${formatDate(review.createdAt)} · 电话 ${maskPhone(author.phone)}</div>
+                  </div>
+                  ${
+                    isOwn
+                      ? `<span class="own-badge">我的</span>`
+                      : `<button class="report-btn ${reportedByMe ? "reported-btn" : ""}" type="button" data-report-id="${review.id}" ${reportedByMe ? "disabled" : ""}>${reportedByMe ? "已举报" : "举报"}</button>`
+                  }
+                </div>
+
+                <div class="review-top">
+                  <h3 class="dish-name">${escapeHTML(review.dish)}</h3>
+                  <span class="avg-score">${review.average} 分</span>
+                </div>
+
+                <p class="review-text">${escapeHTML(review.text)}</p>
+
+                ${
+                  reviewReports.length
+                    ? `<div class="report-note">⚠️ 这条评价已有 ${reviewReports.length} 次举报，等待管理员审核。</div>`
+                    : ""
+                }
+
+                <div class="small-scores">
+                  <span class="mini-score">口味<strong>${review.taste}</strong></span>
+                  <span class="mini-score">温度<strong>${review.temperature}</strong></span>
+                  <span class="mini-score">外观<strong>${review.appearance}</strong></span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        document.querySelectorAll("[data-report-id]").forEach(button => {
+          button.addEventListener("click", () => openReportModal(button.dataset.reportId));
+        });
+      }
+
+      renderRanking(dishStats);
+    }
+
+    function renderRanking(dishStats) {
+      if (dishStats.length === 0) {
+        rankingList.innerHTML = `
+          <div class="empty">
+            暂时没有排行榜。<br />
+            有点评后会自动按平均分排序。
+          </div>
+        `;
+        return;
+      }
+
+      rankingList.innerHTML = dishStats.map((item, index) => {
+        const rank = index + 1;
+        const isTop = index === 0;
+        const isLast = index === dishStats.length - 1 && dishStats.length > 1;
+        const tag = getRankTag(item, index, dishStats.length);
+        const cardClass = `ranking-card ${isTop ? "top" : ""} ${isLast ? "last" : ""}`;
+        const taste = item.tasteAverage.toFixed(1);
+        const temperature = item.temperatureAverage.toFixed(1);
+        const appearance = item.appearanceAverage.toFixed(1);
+
+        return `
+          <article class="${cardClass}">
+            <div class="rank-badge">#${rank}</div>
+            <div class="ranking-main">
+              <div class="ranking-title-row">
+                <h3 class="ranking-title">${escapeHTML(item.dish)}</h3>
+                <span class="ranking-score">${item.average.toFixed(1)} 分</span>
+              </div>
+              <div class="ranking-meta">
+                ${item.count} 条同学点评 · 分数越高排名越靠前
+              </div>
+              <div class="ranking-bars">
+                <div class="bar-row">
+                  <span>口味</span>
+                  <span class="bar-track"><span class="bar-fill" style="--w:${taste * 10}%"></span></span>
+                  <span>${taste}</span>
+                </div>
+                <div class="bar-row">
+                  <span>温度</span>
+                  <span class="bar-track"><span class="bar-fill" style="--w:${temperature * 10}%"></span></span>
+                  <span>${temperature}</span>
+                </div>
+                <div class="bar-row">
+                  <span>外观</span>
+                  <span class="bar-track"><span class="bar-fill" style="--w:${appearance * 10}%"></span></span>
+                  <span>${appearance}</span>
+                </div>
+              </div>
+              <span class="ranking-tag">${tag}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function showGlobalVoiceHint(message) {
+      globalVoiceHint.textContent = message;
+      globalVoiceHint.classList.add("show");
+      setTimeout(() => globalVoiceHint.classList.remove("show"), 2200);
+    }
+
+    function getVoiceTarget() {
+      const candidate = document.activeElement;
+
+      if (
+        candidate &&
+        (
+          candidate.tagName === "TEXTAREA" ||
+          candidate.tagName === "INPUT"
+        ) &&
+        ["text", "tel", "password", "search", "url", "email"].includes(candidate.type || "text") &&
+        !candidate.disabled &&
+        !candidate.readOnly &&
+        candidate.id !== "registerAvatar" &&
+        candidate.id !== "photoInput"
+      ) {
+        return candidate;
+      }
+
+      return activeVoiceTarget;
+    }
+
+    function updateRelatedCounters(target) {
+      if (!target) return;
+
+      if (target.id === "textInput" && typeof updateTextCount === "function") {
+        updateTextCount();
+      }
+
+      if (target.id === "reportDetail") {
+        reportCharCount.textContent = reportDetail.value.length;
+      }
+    }
+
+    function insertVoiceText(target, text) {
+      if (!target || !text) return;
+
+      const maxLength = Number(target.getAttribute("maxlength")) || Infinity;
+      const start = target.selectionStart ?? target.value.length;
+      const end = target.selectionEnd ?? target.value.length;
+      const before = target.value.slice(0, start);
+      const after = target.value.slice(end);
+      const spacer = before && !before.endsWith(" ") && target.tagName === "TEXTAREA" ? " " : "";
+      const nextValue = (before + spacer + text + after).slice(0, maxLength);
+
+      target.value = nextValue;
+      target.focus();
+
+      const cursorPosition = Math.min((before + spacer + text).length, nextValue.length);
+      if (typeof target.setSelectionRange === "function") {
+        target.setSelectionRange(cursorPosition, cursorPosition);
+      }
+
+      updateRelatedCounters(target);
+    }
+
+    function stopGlobalVoiceInput() {
+      if (globalRecognition && isGlobalListening) {
+        globalRecognition.stop();
+      }
+
+      isGlobalListening = false;
+      globalVoiceBtn.classList.remove("listening");
+      globalVoiceBtn.textContent = "🎤";
+    }
+
+    function startGlobalVoiceInput() {
+      const target = getVoiceTarget();
+
+      if (!target) {
+        showGlobalVoiceHint("先点一下要输入的地方，再点麦克风说话。");
+        return;
+      }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        showGlobalVoiceHint("当前浏览器不支持语音输入，可以换 Chrome 或手机自带浏览器试试。");
+        showToast("这个浏览器暂不支持语音输入");
+        return;
+      }
+
+      activeVoiceTarget = target;
+      globalRecognition = new SpeechRecognition();
+      globalRecognition.lang = "zh-CN";
+      globalRecognition.interimResults = false;
+      globalRecognition.continuous = false;
+
+      globalRecognition.onstart = () => {
+        isGlobalListening = true;
+        globalVoiceBtn.classList.add("listening");
+        globalVoiceBtn.textContent = "■";
+        showGlobalVoiceHint("正在听你说话，会填到当前输入框里。");
+      };
+
+      globalRecognition.onresult = event => {
+        let spokenText = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          spokenText += event.results[i][0].transcript;
+        }
+
+        insertVoiceText(activeVoiceTarget, spokenText.trim());
+      };
+
+      globalRecognition.onerror = event => {
+        isGlobalListening = false;
+        globalVoiceBtn.classList.remove("listening");
+        globalVoiceBtn.textContent = "🎤";
+
+        if (event.error === "not-allowed") {
+          showGlobalVoiceHint("没有麦克风权限，请允许浏览器使用麦克风。");
+          showToast("请允许麦克风权限");
+        } else if (event.error === "no-speech") {
+          showGlobalVoiceHint("没有听到声音，可以再试一次。");
+        } else {
+          showGlobalVoiceHint("语音输入失败，可以重新点击再试。");
+        }
+      };
+
+      globalRecognition.onend = () => {
+        isGlobalListening = false;
+        globalVoiceBtn.classList.remove("listening");
+        globalVoiceBtn.textContent = "🎤";
+      };
+
+      globalRecognition.start();
+    }
+
+    function setActiveTab(tabName) {
+      const showFeed = tabName === "feed";
+      const showRank = tabName === "rank";
+      const showMenu = tabName === "menu";
+
+      feedPanel.classList.toggle("active", showFeed);
+      rankPanel.classList.toggle("active", showRank);
+      menuPanel.classList.toggle("active", showMenu);
+
+      feedTabBtn.classList.toggle("active", showFeed);
+      rankTabBtn.classList.toggle("active", showRank);
+      menuTabBtn.classList.toggle("active", showMenu);
+    }
+
+    document.addEventListener("focusin", event => {
+      const target = event.target;
+
+      if (
+        target &&
+        (
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "INPUT"
+        ) &&
+        ["text", "tel", "password", "search", "url", "email"].includes(target.type || "text")
+      ) {
+        activeVoiceTarget = target;
+      }
+    });
+
+    globalVoiceBtn.addEventListener("click", () => {
+      if (isGlobalListening) {
+        stopGlobalVoiceInput();
+      } else {
+        startGlobalVoiceInput();
+      }
+    });
+
+    showLoginBtn.addEventListener("click", () => showAuthMode("login"));
+    showRegisterBtn.addEventListener("click", () => showAuthMode("register"));
+
+    registerAvatarPreview.src = avatarSVG("头像", "#dcfce7");
+
+    registerAvatar.addEventListener("change", () => {
+      const file = registerAvatar.files[0];
+
+      if (!file) {
+        selectedAvatarData = "";
+        registerAvatarPreview.src = avatarSVG("头像", "#dcfce7");
+        return;
+      }
+
+      readImageFile(file, 240, 0.82, dataUrl => {
+        selectedAvatarData = dataUrl;
+        registerAvatarPreview.src = selectedAvatarData;
+      });
+    });
+
+    loginForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const phone = normalizePhone(loginPhone.value);
+      const password = loginPassword.value;
+
+      const user = users.find(item => item.phone === phone && item.password === password);
+
+      if (!user) {
+        showToast("电话号码或密码不正确");
+        return;
+      }
+
+      currentUserId = user.id;
+      localStorage.setItem(SESSION_KEY, currentUserId);
+      loginForm.reset();
+      renderAuthState();
+      showToast("登录成功");
+    });
+
+    demoLoginBtn.addEventListener("click", () => {
+      let user = users.find(item => normalizePhone(item.phone) === "13800000001");
+
+      if (!user) {
+        user = seedUsers()[0];
+        users.push(user);
+        saveUsers();
+      }
+
+      currentUserId = user.id;
+      localStorage.setItem(SESSION_KEY, currentUserId);
+      loginForm.reset();
+      renderAuthState();
+      showToast("已用演示账号登录");
+    });
+
+    registerForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = registerName.value.trim();
+      const phone = normalizePhone(registerPhone.value);
+      const password = registerPassword.value;
+
+      if (!name || !phone || !password) {
+        showToast("请填写名字、电话号码和密码");
+        return;
+      }
+
+      if (users.some(user => user.phone === phone)) {
+        showToast("这个电话号码已经注册过了");
+        return;
+      }
+
+      const user = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        name,
+        phone,
+        password,
+        avatar: selectedAvatarData || avatarSVG(name, "#dcfce7")
+      };
+
+      users.push(user);
+
+      if (!saveUsers()) {
+        users = users.filter(item => item.id !== user.id);
+        return;
+      }
+
+      currentUserId = user.id;
+      localStorage.setItem(SESSION_KEY, currentUserId);
+
+      registerForm.reset();
+      selectedAvatarData = "";
+      registerAvatarPreview.src = avatarSVG("头像", "#dcfce7");
+      renderAuthState();
+      showToast("注册成功，已自动登录");
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      currentUserId = "";
+      localStorage.removeItem(SESSION_KEY);
+      showAuthMode("login");
+      renderAuthState();
+      showToast("已退出登录");
+    });
+
+    openModalTopBtn.addEventListener("click", openReviewModal);
+    floatingBtn.addEventListener("click", openReviewModal);
+    closeReviewModalBtn.addEventListener("click", closeReviewModal);
+    closeReportModalBtn.addEventListener("click", closeReportModal);
+    feedTabBtn.addEventListener("click", () => setActiveTab("feed"));
+    rankTabBtn.addEventListener("click", () => setActiveTab("rank"));
+    menuTabBtn.addEventListener("click", () => setActiveTab("menu"));
+
+    reviewModal.addEventListener("click", event => {
+      if (event.target === reviewModal) closeReviewModal();
+    });
+
+    reportModal.addEventListener("click", event => {
+      if (event.target === reportModal) closeReportModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        if (reviewModal.classList.contains("show")) closeReviewModal();
+        if (reportModal.classList.contains("show")) closeReportModal();
+      }
+    });
+
+    Object.values(sliders).forEach(({ input }) => {
+      input.addEventListener("input", updateSliderLabels);
+    });
+
+    textInput.addEventListener("input", () => {
+      charCount.textContent = textInput.value.length;
+    });
+
+    reportDetail.addEventListener("input", () => {
+      reportCharCount.textContent = reportDetail.value.length;
+    });
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+
+      if (!file) {
+        selectedImageData = "";
+        imagePreview.src = "";
+        imagePreview.classList.remove("show");
+        return;
+      }
+
+      readImageFile(file, 900, 0.82, dataUrl => {
+        selectedImageData = dataUrl;
+        imagePreview.src = selectedImageData;
+        imagePreview.classList.add("show");
+      });
+    });
+
+    reviewForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const user = getCurrentUser();
+      if (!user) {
+        showToast("请先登录");
+        return;
+      }
+
+      const dish = dishInput.value.trim();
+      const text = textInput.value.trim();
+      const taste = Number(sliders.taste.input.value);
+      const temperature = Number(sliders.temperature.input.value);
+      const appearance = Number(sliders.appearance.input.value);
+
+      if (!dish || !text) {
+        showToast("请填写餐品名称和点评文字");
+        return;
+      }
+
+      const review = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        userId: user.id,
+        dish,
+        photo: selectedImageData || svgPhoto(dish, "🍱"),
+        text,
+        taste,
+        temperature,
+        appearance,
+        average: getAverage(taste, temperature, appearance),
+        createdAt: new Date().toISOString()
+      };
+
+      reviews.unshift(review);
+
+      if (!saveReviews()) {
+        reviews.shift();
+        return;
+      }
+
+      renderReviews();
+      resetReviewForm();
+      closeReviewModal();
+      setActiveTab("rank");
+      showToast("点评已发布，排行榜已更新");
+    });
+
+    reportForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const user = getCurrentUser();
+      if (!user || !activeReportReviewId) {
+        showToast("请先登录后再举报");
+        return;
+      }
+
+      if (hasCurrentUserReported(activeReportReviewId)) {
+        showToast("你已经举报过这条评价");
+        closeReportModal();
+        return;
+      }
+
+      const review = reviews.find(item => item.id === activeReportReviewId);
+      if (!review) {
+        showToast("没有找到这条评价");
+        closeReportModal();
+        return;
+      }
+
+      if (review.userId === user.id) {
+        showToast("不能举报自己的评价");
+        closeReportModal();
+        return;
+      }
+
+      reports.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        reviewId: activeReportReviewId,
+        reporterId: user.id,
+        reason: reportReason.value,
+        detail: reportDetail.value.trim(),
+        createdAt: new Date().toISOString()
+      });
+
+      if (!saveReports()) {
+        reports.pop();
+        return;
+      }
+
+      renderReviews();
+      closeReportModal();
+      showToast("举报已提交，等待管理员审核");
+    });
+
+    updateSliderLabels();
+    renderAuthState();
+  </script>
+</body>
+</html>
